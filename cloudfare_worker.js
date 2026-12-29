@@ -1,6 +1,6 @@
 const API_BASE = "https://put.anticorruzione.it/";
 const ALLOWED_ORIGINS = [
-    "https://marchimatteo.github.io.it",
+    "https://marchimatteo.github.io",
     "http://localhost:63342"
 ];
 

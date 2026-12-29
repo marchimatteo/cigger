@@ -3,6 +3,7 @@ class Cigger {
         this.xlsx = xlsxLib;
         this._storageManager = storageManager;
         this._urlBase = "https://divine-rain-be3a.marchimatteo.workers.dev";
+        this._apiBase = "https://put.anticorruzione.it/";
     }
 
     /**
@@ -160,7 +161,7 @@ class Cigger {
             throw new Error(`ID appalto non trovato per il cig ${cig}`);
         }
 
-        return `${this._urlBase}/put/appalti/api/v1/appalto/${json[0].idAppalto}`;
+        return `${this._apiBase}/put/appalti/api/v1/appalto/${json[0].idAppalto}`;
     }
 
     _exportToExcel (data) {
