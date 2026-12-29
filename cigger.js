@@ -2,6 +2,7 @@ class Cigger {
     constructor(xlsxLib, storageManager) {
         this.xlsx = xlsxLib;
         this._storageManager = storageManager;
+        this._urlBase = "https://divine-rain-be3a.marchimatteo.workers.dev";
     }
 
     /**
@@ -145,7 +146,7 @@ class Cigger {
      * @return {Promise<String>}
      */
     async getAppaltoLinkFromCIG(cig) {
-        const response = await fetch(`https://put.anticorruzione.it/put/appalti/api/v1/appalto/cig/${cig}`);
+        const response = await fetch(`${this._urlBase}/put/appalti/api/v1/appalto/cig/${cig}`);
 
         if (!response.ok) {
             throw new Error(`HTTP error! status: ${response.status}`);
@@ -159,7 +160,7 @@ class Cigger {
             throw new Error(`ID appalto non trovato per il cig ${cig}`);
         }
 
-        return `https://put.anticorruzione.it/put/appalti/api/v1/appalto/${json[0].idAppalto}`;
+        return `${this._urlBase}/put/appalti/api/v1/appalto/${json[0].idAppalto}`;
     }
 
     _exportToExcel (data) {
@@ -183,7 +184,7 @@ class Cigger {
      */
     async _fetchAppalti(anno, page, stazioneAppaltante) {
         try {
-            const response = await fetch(`https://put.anticorruzione.it/put/appalti/api/v1/appalti?codiceFiscaleEnte=${stazioneAppaltante}&anno=${anno}&page=${page}&size=10000&order=-1`);
+            const response = await fetch(`${this._urlBase}/put/appalti/api/v1/appalti?codiceFiscaleEnte=${stazioneAppaltante}&anno=${anno}&page=${page}&size=10000&order=-1`);
 
             // Check if the request was successful
             if (!response.ok) {
@@ -201,7 +202,7 @@ class Cigger {
      * @param {boolean} useCacheForAppalto
      */
     async _fetchAppalto(appalto, useCacheForAppalto) {
-        const url = `https://put.anticorruzione.it/put/appalti/api/v1/appalto/${appalto}`;
+        const url = `${this._urlBase}/put/appalti/api/v1/appalto/${appalto}`;
 
         if (useCacheForAppalto) {
             try {
